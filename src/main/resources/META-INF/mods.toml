@@ -1,0 +1,48 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="GPL-3.0"
+
+[[mods]]
+modId="projecteoptimizer"
+version="${file.jarVersion}"
+displayName="ProjectE Optimizer"
+description='''
+Mixin-based performance fixes for ProjectE, ProjectExpansion (optional) and TeamProjectE (optional).
+Targets large knowledge sets (100k+ items) and frequent transmutation searches.
+'''
+authors="Shishamo(Spirinchus lanceolatus)"
+
+[[dependencies.projecteoptimizer]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.projecteoptimizer]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.projecteoptimizer]]
+modId="projecte"
+mandatory=true
+versionRange="[1.0.1,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.projecteoptimizer]]
+modId="projectexpansion"
+mandatory=false
+versionRange="*"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.projecteoptimizer]]
+modId="teamprojecte"
+mandatory=false
+versionRange="*"
+ordering="AFTER"
+side="BOTH"

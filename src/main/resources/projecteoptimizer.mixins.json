@@ -1,0 +1,24 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.shishamo.projecteoptimizer.mixin",
+  "plugin": "com.shishamo.projecteoptimizer.PEOptimizerMixinConfigPlugin",
+  "refmap": "projecteoptimizer.refmap.json",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "MixinEMCMappingHandler",
+    "MixinKnowledgeImpl",
+    "MixinBlockEntityTransmutationInterface",
+    "MixinTransmutationInterfaceItemHandler",
+    "MixinTeamKnowledgeProvider",
+    "MixinTPTeam",
+    "MixinTPSavedData",
+    "MixinKnowledgeData"
+  ],
+  "client": [
+    "MixinTransmutationInventory"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

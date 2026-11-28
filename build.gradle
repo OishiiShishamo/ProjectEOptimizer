@@ -1,0 +1,98 @@
+buildscript {
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net' }
+        maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+        maven { url = "https://libraries.minecraft.net" }
+        mavenCentral()
+    }
+    dependencies {
+        classpath group: 'net.minecraftforge.gradle', name: 'ForgeGradle', version: '[6.0,6.2)', changing: true
+        classpath 'org.spongepowered:mixingradle:0.7-SNAPSHOT'
+    }
+}
+
+apply plugin: 'net.minecraftforge.gradle'
+apply plugin: 'org.spongepowered.mixin'
+apply plugin: 'eclipse'
+
+group = 'com.shishamo.projecteoptimizer'
+version = '1.20.1-1.0.0'
+
+java {
+    archivesBaseName = 'projecteoptimizer'
+    toolchain.languageVersion = JavaLanguageVersion.of(17)
+}
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    copyIdeResources = true
+    runs {
+        client {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'debug'
+            mods { projecteoptimizer { source sourceSets.main } }
+        }
+        server {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'debug'
+            mods { projecteoptimizer { source sourceSets.main } }
+        }
+    }
+}
+
+mixin {
+    add sourceSets.main, "projecteoptimizer.refmap.json"
+    config "projecteoptimizer.mixins.json"
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        url = "https://www.cursemaven.com"
+        content { includeGroup "curse.maven" }
+    }
+}
+
+// Optional mods are never shipped or hard-depended on. Compile-only stubs let the Mixin
+// annotation processor resolve their class/method names without putting them on the runtime classpath.
+sourceSets {
+    stubs {
+        java.srcDir 'src/stubs/java'
+        compileClasspath = configurations.compileClasspath
+    }
+    main {
+        compileClasspath += sourceSets.stubs.output
+    }
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:1.20.1-47.4.10"
+    // ProjectE is a required dependency. Only its API/implementation classes are needed at compile time.
+    compileOnly fg.deobf("curse.maven:projecte-226410:4901949")
+    annotationProcessor "org.spongepowered:mixin:0.8.5:processor"
+}
+
+tasks.named('compileJava') {
+    dependsOn tasks.named('stubsClasses')
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+jar {
+    manifest {
+        attributes([
+            "Specification-Title"     : "projecteoptimizer",
+            "Specification-Vendor"    : "shishamo",
+            "Specification-Version"   : "1",
+            "Implementation-Title"    : project.name,
+            "Implementation-Version"  : project.jar.archiveVersion,
+            "Implementation-Vendor"   : "shishamo",
+            "MixinConfigs"            : "projecteoptimizer.mixins.json"
+        ])
+    }
+}
+jar.finalizedBy('reobfJar')
