@@ -39,7 +39,6 @@ Install on **both the server and client** for the full effect. Server-only still
 ## Building from source
 
 ```bash
-export JAVA_HOME=/usr/lib/jvm/java-17-openjdk
 ./gradlew build
 ```
 

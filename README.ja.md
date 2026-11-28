@@ -39,7 +39,6 @@ ProjectE / ProjectExpansion / TeamProjectE の、「知っているアイテム�
 ## ソースからビルド
 
 ```bash
-export JAVA_HOME=/usr/lib/jvm/java-17-openjdk
 ./gradlew build
 ```
 
