@@ -2,13 +2,13 @@ This analysis and the accompanying Mixin mod were developed with help from an LL
 
 # ProjectE Optimizer — Performance Analysis
 
-Target workload (as specified by the author): **100,000+ known items**, a fully learned Tome of Knowledge, and frequent use of the Transmutation Tablet search field.
+Target workload (as specified by the author): **10,000+ known items**, a fully learned Tome of Knowledge, and frequent use of the Transmutation Tablet search field.
 
 ## Executive summary
 
-The dominant cost was not EMC lookup itself but the **client rebuild of the transmutation targets on every keystroke**: for every known item it created an `ItemStack`, resolved a hover name, sorted the whole set, and then discarded all but 16 visible stacks. At 100k items this is ~100k allocations + ~100k name lookups per character typed.
+The dominant cost was not EMC lookup itself but the **client rebuild of the transmutation targets on every keystroke**: for every known item it created an `ItemStack`, resolved a hover name, sorted the whole set, and then discarded all but 16 visible stacks. At 10k items this is ~10k allocations + ~10k name lookups per character typed.
 
-The second major cost was **rebuilding a 100k-element `HashSet` on every `getKnowledge()` call**, used by both ProjectE and TeamProjectE. The third was ProjectExpansion's Transmutation Interface clearing its cached item array every server tick and re-resolving the owner/provider/EMC for every slot a hopper probes.
+The second major cost was **rebuilding a 10k-element `HashSet` on every `getKnowledge()` call**, used by both ProjectE and TeamProjectE. The third was ProjectExpansion's Transmutation Interface clearing its cached item array every server tick and re-resolving the owner/provider/EMC for every slot a hopper probes.
 
 All of these are now addressed by Mixins in this mod. The original mod sources under `ctx/` are **reference copies only** and were not modified.
 
@@ -54,9 +54,3 @@ The exception occurred during `TransmutationContainer.<init>` on the client and 
 - Lock slots (input locks) become team-wide and are merged from legacy per-player slots on deserialization; first non-empty value wins.
 - Optional deps are gated at mixin-config time. If ProjectExpansion/TeamProjectE are absent, their mixins are not applied at all.
 - Config: none. All thresholds are compile-time constants (name cache 50,000 entries, 12 matter + 4 fuel visible slots).
-
-## Licence note
-
-See the READMEs and the GitHub repository licence metadata (GPLv3). The ProjectE/ProjectExpansion code under `ctx/` is MIT; TeamProjectE is GPLv3-or-later. Because the TeamProjectE mixins inject into and exchange live data structures with GPLv3 code, this mod is licensed under **GPL-3.0**. This is conservative guidance, not legal advice.
-
-References: [FSF GPL FAQ — plugins](https://www.gnu.org/licenses/gpl-faq.html#GPLAndPlugins), [FSF GPL FAQ — MIT and GPL](https://www.gnu.org/licenses/gpl-faq.html#MITAndGPL), [FSF licence list — Expat/MIT](https://www.gnu.org/licenses/license-list.html#Expat), [GPLv3 §5](https://www.gnu.org/licenses/gpl-3.0.html#section5).

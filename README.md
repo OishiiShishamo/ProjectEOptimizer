@@ -2,7 +2,7 @@ Developed with help from an LLM coding assistant, then reviewed, built and teste
 
 # ProjectE Optimizer
 
-A small Forge Mixin mod that removes the worst hot paths from ProjectE, ProjectExpansion and TeamProjectE in large-scale bases (100,000+ known EMC items, a fully learned Tome of Knowledge, frequent Transmutation Tablet searches).
+A small Forge Mixin mod that removes the worst hot paths from ProjectE, ProjectExpansion(Optional) and TeamProjectE(Optional) in large-scale bases (10,000+ EMC items, a fully learned Tome of Knowledge, frequent Transmutation Tablet searches).
 
 ## What it does
 
